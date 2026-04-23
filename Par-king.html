@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Par-King — UI/UX Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --ink:#0C0C11;--paper:#F5F4F0;--white:#ffffff;
+    --green:#1FD890;--greenD:#11A065;--purple:#8E5EF9;
+    --amber:#FFBA31;--red:#FF6161;--card:#1A1A23;--card2:#1F1F29;
+    --muted:rgba(255,255,255,0.42);--border:rgba(255,255,255,0.08);
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',sans-serif;background:var(--ink);color:#fff;overflow-x:hidden;}
+  .display{font-family:'Bebas Neue',sans-serif;letter-spacing:0.02em;line-height:0.9;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  section{padding:100px 80px;}
+  .sec-label{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .sec-label::before{content:'';width:32px;height:1px;}
+  .sec-label.green{color:var(--green);}.sec-label.green::before{background:var(--green);}
+  .sec-label.purple{color:var(--purple);}.sec-label.purple::before{background:var(--purple);}
+  .sec-label.red{color:var(--red);}.sec-label.red::before{background:var(--red);}
+  .sec-label.amber{color:var(--amber);}.sec-label.amber::before{background:var(--amber);}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6vw,88px);line-height:0.95;letter-spacing:0.02em;margin-bottom:28px;}
+  .sec-body{font-size:17px;line-height:1.8;color:var(--muted);max-width:640px;font-weight:300;}
+
+  /* HERO */
+  .hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:80px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-200px;left:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(31,216,144,0.15) 0%,transparent 65%);pointer-events:none;}
+  .hero::after{content:'';position:absolute;bottom:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(142,94,249,0.12) 0%,transparent 65%);pointer-events:none;}
+  .hero-tag{color:var(--green);font-size:11px;letter-spacing:0.25em;text-transform:uppercase;margin-bottom:32px;font-weight:500;position:relative;z-index:1;}
+  .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(100px,16vw,220px);line-height:0.88;letter-spacing:0.01em;margin-bottom:36px;position:relative;z-index:1;}
+  .hero-title .accent{color:var(--green);}
+  .hero-sub{font-size:18px;color:var(--muted);max-width:560px;line-height:1.65;font-weight:300;margin-bottom:60px;position:relative;z-index:1;}
+  .hero-meta{display:flex;gap:0;border-top:1px solid var(--border);padding-top:32px;position:relative;z-index:1;}
+  .hero-meta-item{flex:1;padding-right:32px;border-right:1px solid var(--border);margin-right:32px;}
+  .hero-meta-item:last-child{border:none;margin:0;}
+  .hero-meta-item .lbl{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px;font-weight:500;}
+  .hero-meta-item .val{font-size:14px;color:rgba(255,255,255,0.75);font-weight:600;}
+  .hero-logo{position:absolute;top:80px;right:80px;width:110px;height:110px;background:var(--green);border-radius:28px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:70px;color:var(--ink);z-index:1;box-shadow:0 0 60px rgba(31,216,144,0.3);}
+  .hero-logo span{color:var(--purple);font-size:30px;position:absolute;top:8px;right:10px;}
+  /* Dot grid */
+  .dot-grid{position:absolute;top:60px;right:220px;display:grid;grid-template-columns:repeat(8,1fr);gap:20px;opacity:0.08;pointer-events:none;}
+  .dot-grid div{width:5px;height:5px;border-radius:50%;background:#fff;}
+
+  /* OVERVIEW */
+  .overview{background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .ov-visual{background:var(--ink);border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;}
+  .ov-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 30%,rgba(31,216,144,0.12) 0%,transparent 70%);}
+  .ov-stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:18px 20px;position:relative;z-index:1;}
+  .ov-stat-lbl{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:4px;}
+  .ov-stat-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:#fff;letter-spacing:0.05em;}
+  .ov-stat-sub{font-size:11px;margin-top:3px;}
+  .ov-stat-sub.up{color:var(--green);}
+  .ov-stat-sub.warn{color:var(--amber);}
+  .hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+  .hl-card{background:var(--card2);border-radius:16px;padding:28px 22px;}
+  .hl-icon{font-size:28px;margin-bottom:14px;}
+  .hl-title{font-size:16px;font-weight:700;margin-bottom:8px;}
+  .hl-desc{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* PROBLEM */
+  .problem{background:var(--ink);position:relative;overflow:hidden;}
+  .problem::before{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(255,97,97,0.08) 0%,transparent 65%);}
+  .prob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px;}
+  .prob-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);padding:36px 28px;transition:background 0.2s;}
+  .prob-card:hover{background:rgba(255,97,97,0.07);}
+  .prob-num{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--red);line-height:1;margin-bottom:10px;letter-spacing:0.02em;}
+  .prob-txt{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* RESEARCH */
+  .research{background:var(--card);}
+  .persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+  .persona-card{background:var(--card2);border-radius:18px;padding:32px 26px;}
+  .persona-avatar{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
+  .persona-avatar.green{background:rgba(31,216,144,0.12);}
+  .persona-avatar.purple{background:rgba(142,94,249,0.12);}
+  .persona-avatar.amber{background:rgba(255,186,49,0.12);}
+  .persona-name{font-size:17px;font-weight:700;margin-bottom:4px;}
+  .persona-role{font-size:12px;color:var(--muted);margin-bottom:18px;}
+  .persona-divider{height:1px;background:rgba(255,255,255,0.07);margin-bottom:16px;}
+  .persona-row{font-size:13px;line-height:1.6;margin-bottom:10px;font-weight:300;}
+  .persona-row strong{font-weight:600;}
+
+  /* USE CASES */
+  .usecases{background:var(--ink);}
+  .uc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px;}
+  .uc-card{border-radius:20px;padding:40px;position:relative;overflow:hidden;}
+  .uc-card.find{background:rgba(31,216,144,0.07);border:1px solid rgba(31,216,144,0.15);}
+  .uc-card.rent{background:rgba(142,94,249,0.07);border:1px solid rgba(142,94,249,0.15);}
+  .uc-num{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:0.85;letter-spacing:0.02em;margin-bottom:16px;opacity:0.18;}
+  .uc-card.find .uc-num{color:var(--green);}
+  .uc-card.rent .uc-num{color:var(--purple);}
+  .uc-title{font-size:26px;font-weight:800;margin-bottom:12px;}
+  .uc-desc{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:24px;font-weight:300;}
+  .uc-steps{display:flex;flex-direction:column;gap:10px;}
+  .uc-step{display:flex;gap:12px;align-items:flex-start;}
+  .uc-step-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+  .uc-step-txt{font-size:14px;color:var(--muted);font-weight:300;}
+
+  /* SCREENS SECTION */
+  .screens{background:var(--card);padding:100px 80px;}
+  .screens-intro{margin-bottom:60px;}
+  /* Phone mockup frames */
+  .phone-row{display:flex;gap:32px;margin-top:20px;overflow-x:auto;padding-bottom:8px;}
+  .phone-wrap{flex-shrink:0;}
+  .phone-frame{width:240px;background:var(--ink);border-radius:32px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.5);}
+  .phone-screen{width:100%;aspect-ratio:9/19.5;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+  .ph-label{font-size:11px;font-weight:600;color:var(--muted);text-align:center;margin-top:14px;letter-spacing:0.08em;text-transform:uppercase;}
+
+  /* Phone screen designs (simplified) */
+  .ps-splash{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+  .ps-logo{width:56px;height:56px;background:var(--green);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--ink);}
+  .ps-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.05em;color:#fff;}
+  .ps-tag{font-size:8px;color:var(--muted);letter-spacing:0.1em;}
+  .ps-bar{width:100px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;position:relative;margin-top:12px;}
+  .ps-bar::after{content:'';position:absolute;left:0;top:0;width:60%;height:100%;background:var(--green);border-radius:2px;}
+
+  .ps-login{background:var(--ink);padding:20px 16px;display:flex;flex-direction:column;gap:10px;}
+  .ps-field{height:28px;background:var(--card2);border-radius:8px;}
+  .ps-btn{height:30px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink);}
+  .ps-btn.purple{background:var(--purple);color:#fff;}
+
+  .ps-map{flex:1;background:#1A2635;position:relative;overflow:hidden;}
+  .ps-road-h{position:absolute;height:2px;background:rgba(255,255,255,0.12);left:0;right:0;}
+  .ps-road-v{position:absolute;width:2px;background:rgba(255,255,255,0.12);top:0;bottom:0;}
+  .ps-park-block{position:absolute;background:rgba(31,216,144,0.1);border-radius:4px;}
+  .ps-marker{position:absolute;padding:3px 5px;border-radius:4px;font-size:7px;font-weight:700;color:var(--ink);font-family:'JetBrains Mono',monospace;}
+  .ps-marker.g{background:var(--green);}
+  .ps-marker.p{background:var(--purple);}
+  .ps-marker.a{background:var(--amber);}
+  .ps-user{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid #fff;}
+  .ps-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--card);border-radius:12px 12px 0 0;padding:10px 12px;}
+  .ps-sheet-row{display:flex;gap:8px;margin-top:8px;}
+  .ps-mini-card{flex:1;background:var(--card2);border-radius:8px;padding:7px;font-size:7px;}
+
+  .ps-list{background:var(--ink);padding:12px 10px;display:flex;flex-direction:column;gap:6px;}
+  .ps-spot-card{background:var(--card2);border-radius:8px;padding:8px;font-size:7px;border-left:3px solid;}
+  .ps-spot-card.g{border-color:var(--green);}
+  .ps-spot-card.p{border-color:var(--purple);}
+  .ps-spot-card.a{border-color:var(--amber);}
+
+  .ps-detail{background:var(--ink);display:flex;flex-direction:column;}
+  .ps-detail-map{height:80px;background:#1A2635;position:relative;overflow:hidden;flex-shrink:0;}
+  .ps-detail-body{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px;}
+  .ps-stat-row{display:flex;gap:4px;}
+  .ps-stat{flex:1;background:var(--card2);border-radius:6px;padding:5px;font-size:7px;text-align:center;}
+  .ps-feat-row{display:flex;gap:4px;}
+  .ps-feat{width:38px;height:38px;background:var(--card2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .ps-book-btn{height:26px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--ink);margin-top:auto;}
+
+  .ps-payment{background:var(--ink);padding:10px;display:flex;flex-direction:column;gap:8px;}
+  .ps-price-card{background:var(--card2);border-radius:10px;padding:10px;}
+  .ps-price-row{display:flex;justify-content:space-between;font-size:7px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .ps-price-row.total{border:none;font-weight:700;font-size:9px;}
+  .ps-pay-methods{display:flex;gap:4px;}
+  .ps-pm{flex:1;height:24px;background:var(--card2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:7px;}
+  .ps-pm.active{background:rgba(31,216,144,0.15);border:1px solid rgba(31,216,144,0.3);color:var(--green);}
+
+  .ps-confirm{background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;}
+  .ps-check{width:52px;height:52px;background:rgba(31,216,144,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .ps-confirm-card{background:var(--card2);border-radius:10px;padding:10px;width:100%;}
+  .ps-confirm-row{display:flex;justify-content:space-between;font-size:7px;padding:2px 0;}
+
+  .ps-rent{background:var(--ink);padding:10px;display:flex;flex-direction:column;gap:6px;}
+  .ps-hero-card{background:rgba(142,94,249,0.12);border:1px solid rgba(142,94,249,0.2);border-radius:10px;padding:10px;font-size:7px;}
+  .ps-listing{background:var(--card2);border-radius:8px;padding:7px;font-size:7px;border-left:3px solid var(--purple);}
+
+  /* DESIGN SYSTEM */
+  .design-system{background:var(--card2);}
+  .palette{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap;}
+  .chip{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .swatch{width:64px;height:64px;border-radius:14px;border:1px solid rgba(255,255,255,0.08);}
+  .chip-name{font-size:10px;font-weight:600;}
+  .chip-hex{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+  .type-rows{margin-top:56px;display:flex;flex-direction:column;gap:28px;}
+  .type-row{border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:22px;}
+  .type-meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;}
+  .comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;}
+  .comp-card{background:var(--card);border-radius:14px;padding:24px 20px;}
+  .comp-dot{width:10px;height:10px;border-radius:50%;margin-bottom:14px;}
+  .comp-name{font-size:14px;font-weight:700;margin-bottom:6px;}
+  .comp-desc{font-size:12px;color:var(--muted);line-height:1.55;font-weight:300;}
+
+  /* OUTCOMES */
+  .outcomes{background:var(--ink);}
+  .outcome-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px;}
+  .outcome-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);padding:44px 28px;}
+  .outcome-num{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:0.9;letter-spacing:0.02em;margin-bottom:12px;}
+  .outcome-lbl{font-size:13px;color:var(--muted);line-height:1.5;font-weight:300;}
+
+  /* REFLECTION */
+  .reflection{background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+  .refl-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,3.5vw,56px);line-height:1.05;letter-spacing:0.02em;padding-left:24px;border-left:4px solid var(--green);}
+  .next-card{background:var(--card2);border-radius:16px;padding:28px 24px;}
+  .next-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+  .next-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+  .next-txt{font-size:14px;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* FOOTER */
+  .footer{background:var(--ink);padding:80px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--border);}
+  .footer-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,9vw,140px);color:rgba(255,255,255,0.05);letter-spacing:0.02em;line-height:0.9;user-select:none;}
+  .footer-right{text-align:right;}
+  .footer-creds{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.8;font-weight:300;}
+  .footer-cta{display:inline-block;margin-top:14px;padding:10px 22px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;}
+
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media(max-width:900px){
+    section{padding:80px 28px;}
+    .hero{padding:48px 28px;}
+    .overview,.reflection{grid-template-columns:1fr;}
+    .prob-grid,.outcome-grid{grid-template-columns:1fr 1fr;}
+    .persona-grid,.uc-grid{grid-template-columns:1fr;}
+    .hero-meta{flex-direction:column;gap:14px;}
+    .hero-meta-item{border:none;margin:0;padding:0;border-bottom:1px solid var(--border);padding-bottom:14px;}
+    .footer{flex-direction:column;gap:24px;align-items:flex-start;}
+    .footer-right{text-align:left;}
+    .comp-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <div class="dot-grid">
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+  <div class="hero-logo">P<span>●</span></div>
+  <p class="hero-tag">UI/UX Case Study · Mobile App · 2025 · Bangalore</p>
+  <h1 class="hero-title">PAR<span class="accent">-KING</span></h1>
+  <p class="hero-sub">Your Smart Parking Companion — find a spot, book it in seconds, and earn from your empty space. Designed for Bangalore's 10M+ daily commuters.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="lbl">Role</div><div class="val">UI/UX Designer</div></div>
+    <div class="hero-meta-item"><div class="lbl">Platform</div><div class="val">iOS & Android</div></div>
+    <div class="hero-meta-item"><div class="lbl">Tools</div><div class="val">Figma · FigJam</div></div>
+    <div class="hero-meta-item"><div class="lbl">Duration</div><div class="val">8 Weeks</div></div>
+    <div class="hero-meta-item"><div class="lbl">City</div><div class="val">Bangalore, India</div></div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview reveal">
+  <div>
+    <p class="sec-label green">01 Overview</p>
+    <h2 class="sec-title">What is Par-King?</h2>
+    <p class="sec-body">Par-King is a smart mobile parking application built for Bangalore — India's fastest-growing tech city. It solves two core problems: drivers wasting time searching for parking, and property owners with underutilised spaces. Par-King connects both through real-time maps, instant booking, and an intuitive rental marketplace.</p>
+    <div class="hl-grid">
+      <div class="hl-card"><div class="hl-icon">🗺</div><div class="hl-title">Map-First Design</div><div class="hl-desc">Real-time Bangalore map with colour-coded availability markers by type and price.</div></div>
+      <div class="hl-card"><div class="hl-icon">💳</div><div class="hl-title">Pay Per Hour</div><div class="hl-desc">₹20–50/hr with UPI, Net Banking & Cash. Full price breakdown with GST before confirming.</div></div>
+      <div class="hl-card"><div class="hl-icon">🏠</div><div class="hl-title">Earn from Space</div><div class="hl-desc">List your garage, driveway or basement and earn ₹2,000+ per month passively.</div></div>
+    </div>
+  </div>
+  <div class="ov-visual">
+    <div class="ov-stat"><div class="ov-stat-lbl">Total Spots Listed</div><div class="ov-stat-val">1,240</div><div class="ov-stat-sub up">▲ 12% this week</div></div>
+    <div class="ov-stat"><div class="ov-stat-lbl">Active Bookings Today</div><div class="ov-stat-val">348</div><div class="ov-stat-sub up">▲ Live count</div></div>
+    <div class="ov-stat"><div class="ov-stat-lbl">Avg Host Earnings</div><div class="ov-stat-val">₹3,500</div><div class="ov-stat-sub warn">Per month</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section class="problem reveal">
+  <p class="sec-label red">02 Problem</p>
+  <h2 class="sec-title">Parking in Bangalore<br>is Broken</h2>
+  <p class="sec-body">India's Silicon Valley has 10M+ registered vehicles but parking infrastructure frozen in the 1990s. Drivers circle blocks for 20+ minutes daily. Meanwhile, 65% of private driveways sit unused on weekdays. No product connected supply and demand — until now.</p>
+  <div class="prob-grid">
+    <div class="prob-card"><div class="prob-num">47 min</div><div class="prob-txt">average time wasted finding parking per driver, per day, in Bangalore's tech corridors</div></div>
+    <div class="prob-card"><div class="prob-num">₹8,200</div><div class="prob-txt">lost per year per driver in wasted fuel, overtime, and missed opportunities from parking delays</div></div>
+    <div class="prob-card"><div class="prob-num">65%</div><div class="prob-txt">of private driveways and basements in Bangalore sit completely empty on weekdays</div></div>
+    <div class="prob-card"><div class="prob-num">3×</div><div class="prob-txt">demand vs supply gap in prime areas like Koramangala, Indiranagar, and MG Road</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESEARCH -->
+<section class="research reveal">
+  <p class="sec-label green">03 User Research</p>
+  <h2 class="sec-title">Understanding<br>the Users</h2>
+  <p class="sec-body">Interviews with 24 Bangalore residents — daily commuters, weekend shoppers, and property owners — revealed two distinct user archetypes with fundamentally different needs but a shared frustration.</p>
+  <div class="persona-grid">
+    <div class="persona-card">
+      <div class="persona-avatar green">🚗</div>
+      <div class="persona-name">Rahul, 29</div>
+      <div class="persona-role">Daily Commuter · IT Professional · Koramangala</div>
+      <div class="persona-divider"></div>
+      <p class="persona-row"><strong>Pain:</strong> Spends 30+ min/day circling near office. Late for meetings. Stress every morning.</p>
+      <p class="persona-row"><strong>Need:</strong> Quick map-based search with guaranteed spot reservation before leaving home.</p>
+      <p class="persona-row" style="color:var(--green);font-size:12px;font-weight:600;">→ Use Case 1: Find Parking</p>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar purple">🏠</div>
+      <div class="persona-name">Priya, 42</div>
+      <div class="persona-role">Homeowner · Indiranagar · 2BHK with basement</div>
+      <div class="persona-divider"></div>
+      <p class="persona-row"><strong>Pain:</strong> Basement unused 5 days/week while she's at work. Lost income potential.</p>
+      <p class="persona-row"><strong>Need:</strong> Simple listing tool with CCTV monitoring and automated earnings tracking.</p>
+      <p class="persona-row" style="color:var(--purple);font-size:12px;font-weight:600;">→ Use Case 2: Rent Your Space</p>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar amber">🛍</div>
+      <div class="persona-name">Arun, 35</div>
+      <div class="persona-role">Weekend Visitor · Malleshwaram · MG Road shopper</div>
+      <div class="persona-divider"></div>
+      <p class="persona-row"><strong>Pain:</strong> Visits Brigade Road monthly but parks 3 blocks away, always circling first.</p>
+      <p class="persona-row"><strong>Need:</strong> Pre-book a specific spot before leaving home with confirmed arrival time.</p>
+      <p class="persona-row" style="color:var(--amber);font-size:12px;font-weight:600;">→ Use Case 1: Find Parking</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- USE CASES -->
+<section class="usecases reveal">
+  <p class="sec-label purple">04 Core Use Cases</p>
+  <h2 class="sec-title">Two Flows.<br>One App.</h2>
+  <p class="sec-body">Par-King is designed around two distinct user journeys that complement each other — the more hosts list spaces, the better the experience for drivers.</p>
+  <div class="uc-grid">
+    <div class="uc-card find">
+      <div class="uc-num">01</div>
+      <div class="uc-title">Find Parking</div>
+      <p class="uc-desc">Drivers open the app, see a live Bangalore map with colour-coded spots, filter by type and price, and book a confirmed spot in under 60 seconds.</p>
+      <div class="uc-steps">
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--green)"></div><div class="uc-step-txt">Open map → spots shown by availability & price</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--green)"></div><div class="uc-step-txt">Tap a marker → see spot detail, features, photos</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--green)"></div><div class="uc-step-txt">Select duration → confirm vehicle → pay via UPI</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--green)"></div><div class="uc-step-txt">Get QR code entry pass → navigate to spot</div></div>
+      </div>
+    </div>
+    <div class="uc-card rent">
+      <div class="uc-num">02</div>
+      <div class="uc-title">Rent Your Space</div>
+      <p class="uc-desc">Property owners list their empty driveways, basements, or garages in 3 steps and start earning within 24 hours. Nearby drivers see their listing on the map.</p>
+      <div class="uc-steps">
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--purple)"></div><div class="uc-step-txt">Enter space details — address, type, availability</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--purple)"></div><div class="uc-step-txt">Set hourly price → spots count → features</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--purple)"></div><div class="uc-step-txt">Go live on the map — visible to nearby drivers</div></div>
+        <div class="uc-step"><div class="uc-step-dot" style="background:var(--purple)"></div><div class="uc-step-txt">Receive bookings → track earnings in dashboard</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KEY SCREENS -->
+<section class="screens reveal">
+  <div class="screens-intro">
+    <p class="sec-label amber">05 Key Screens</p>
+    <h2 class="sec-title">The App in Action</h2>
+    <p class="sec-body">10 screens covering the complete user journey — from splash to booking confirmation and host listing flow.</p>
+  </div>
+
+  <div class="phone-row">
+
+    <!-- Splash -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen ps-splash" style="background:var(--ink);">
+          <div style="width:50px;height:50px;background:var(--green);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--ink);">P</div>
+          <div class="ps-name">PAR-KING</div>
+          <div class="ps-tag">SMART PARKING</div>
+          <div class="ps-bar"></div>
+        </div>
+      </div>
+      <div class="ph-label">Splash</div>
+    </div>
+
+    <!-- Login -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen" style="background:var(--ink);padding:18px 14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.05em;margin-bottom:4px;">Welcome back 👋</div>
+          <div style="font-size:8px;color:var(--muted);margin-bottom:6px;">Sign in to Par-King</div>
+          <div class="ps-field"></div>
+          <div class="ps-field"></div>
+          <div class="ps-btn">Sign In</div>
+          <div style="font-size:7px;color:var(--muted);text-align:center;margin:4px 0;">— or —</div>
+          <div style="display:flex;gap:6px;">
+            <div class="ps-field" style="flex:1;height:24px;display:flex;align-items:center;justify-content:center;font-size:8px;">Google</div>
+            <div class="ps-field" style="flex:1;height:24px;display:flex;align-items:center;justify-content:center;font-size:8px;">Apple</div>
+          </div>
+          <div style="font-size:7px;color:var(--muted);text-align:center;margin-top:auto;">Don't have an account?  Sign Up</div>
+        </div>
+      </div>
+      <div class="ph-label">Login</div>
+    </div>
+
+    <!-- Map / Home -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen" style="background:var(--ink);display:flex;flex-direction:column;">
+          <div style="height:28px;background:var(--card);display:flex;align-items:center;padding:0 10px;gap:6px;flex-shrink:0;">
+            <div style="flex:1;height:16px;background:var(--card2);border-radius:6px;"></div>
+            <div style="width:24px;height:24px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink);">⊞</div>
+          </div>
+          <div class="ps-map" style="flex:1;position:relative;">
+            <div class="ps-road-h" style="top:35%;"></div>
+            <div class="ps-road-h" style="top:55%;"></div>
+            <div class="ps-road-h" style="top:75%;"></div>
+            <div class="ps-road-v" style="left:30%;"></div>
+            <div class="ps-road-v" style="left:60%;"></div>
+            <div class="ps-park-block" style="left:10%;top:20%;width:18%;height:15%;"></div>
+            <div class="ps-marker g" style="left:30%;top:25%;">₹30</div>
+            <div class="ps-marker p" style="left:55%;top:40%;">₹25</div>
+            <div class="ps-marker g" style="left:18%;top:55%;">₹40</div>
+            <div class="ps-marker a" style="left:65%;top:65%;">₹35</div>
+            <div class="ps-marker p" style="left:40%;top:72%;">₹20</div>
+            <div class="ps-user" style="left:48%;top:48%;"></div>
+          </div>
+          <div class="ps-sheet">
+            <div style="width:24px;height:2px;background:rgba(255,255,255,0.2);margin:0 auto 8px;border-radius:2px;"></div>
+            <div style="font-size:9px;font-weight:700;margin-bottom:6px;">Nearby Parking</div>
+            <div class="ps-sheet-row">
+              <div class="ps-mini-card" style="border-left:2px solid var(--green);">
+                <div style="font-weight:700;margin-bottom:2px;">Indiranagar</div>
+                <div style="color:var(--muted);">0.3 km</div>
+                <div style="color:var(--green);font-weight:700;">₹30/hr</div>
+              </div>
+              <div class="ps-mini-card" style="border-left:2px solid var(--purple);">
+                <div style="font-weight:700;margin-bottom:2px;">Koramangala</div>
+                <div style="color:var(--muted);">0.8 km</div>
+                <div style="color:var(--green);font-weight:700;">₹25/hr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-label">Home / Map</div>
+    </div>
+
+    <!-- Find Parking List -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen" style="background:var(--ink);display:flex;flex-direction:column;">
+          <div style="height:44px;background:var(--greenD);display:flex;align-items:center;padding:0 10px;flex-shrink:0;">
+            <div style="font-size:11px;font-weight:700;">Find Parking</div>
+          </div>
+          <div style="padding:8px 8px 0;display:flex;flex-direction:column;gap:6px;flex:1;overflow:hidden;">
+            <div class="ps-field" style="height:22px;display:flex;align-items:center;padding:0 8px;font-size:7px;color:var(--muted);">🔍 Search Bangalore...</div>
+            <div style="display:flex;gap:4px;">
+              <div style="padding:4px 8px;background:var(--green);border-radius:10px;font-size:7px;font-weight:700;color:var(--ink);">All</div>
+              <div style="padding:4px 8px;background:var(--card2);border-radius:10px;font-size:7px;color:var(--muted);">Public</div>
+              <div style="padding:4px 8px;background:var(--card2);border-radius:10px;font-size:7px;color:var(--muted);">Private</div>
+              <div style="padding:4px 8px;background:var(--card2);border-radius:10px;font-size:7px;color:var(--muted);">EV ⚡</div>
+            </div>
+            <div class="ps-spot-card g"><div style="font-weight:700;margin-bottom:2px;">Indiranagar Multilevel</div><div style="color:var(--muted);">0.3 km · ★★★★☆</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹30/hr · 8 spots</div></div>
+            <div class="ps-spot-card p"><div style="font-weight:700;margin-bottom:2px;">Koramangala Basement</div><div style="color:var(--muted);">0.8 km · ★★★★★</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹25/hr · 3 spots</div></div>
+            <div class="ps-spot-card a"><div style="font-weight:700;margin-bottom:2px;">MG Road Shopping</div><div style="color:var(--muted);">1.2 km · ★★★☆☆</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹40/hr · 15 spots</div></div>
+            <div class="ps-spot-card p"><div style="font-weight:700;margin-bottom:2px;">HSR Layout Community</div><div style="color:var(--muted);">2.1 km · ★★★★☆</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹20/hr · 6 spots</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-label">Find Parking</div>
+    </div>
+
+    <!-- Spot Detail -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen ps-detail">
+          <div class="ps-detail-map">
+            <div style="position:absolute;inset:0;background:#1A2635;">
+              <div style="position:absolute;top:50%;left:0;right:0;height:2px;background:rgba(255,255,255,0.12);"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.12);"></div>
+              <div style="position:absolute;left:44%;top:30%;width:32px;height:24px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--ink);">₹30</div>
+            </div>
+          </div>
+          <div class="ps-detail-body">
+            <div style="font-size:11px;font-weight:700;line-height:1.3;">Indiranagar Multilevel Parking</div>
+            <div style="font-size:8px;color:var(--amber);">★★★★☆ 4.2 (128 reviews)</div>
+            <div style="font-size:7px;color:var(--muted);">100 Feet Rd, Indiranagar</div>
+            <div class="ps-stat-row">
+              <div class="ps-stat"><div style="color:var(--green);font-weight:700;font-size:12px;">20</div><div style="color:var(--muted);font-size:6px;">Total</div></div>
+              <div class="ps-stat"><div style="color:var(--green);font-weight:700;font-size:12px;">8</div><div style="color:var(--muted);font-size:6px;">Avail</div></div>
+              <div class="ps-stat"><div style="font-weight:700;font-size:12px;">12</div><div style="color:var(--muted);font-size:6px;">Reserved</div></div>
+            </div>
+            <div class="ps-feat-row">
+              <div class="ps-feat">🎥</div><div class="ps-feat">⚡</div><div class="ps-feat">🏠</div><div class="ps-feat">🔒</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <div style="padding:3px 6px;background:var(--card2);border-radius:8px;font-size:7px;">1h</div>
+              <div style="padding:3px 6px;background:var(--green);border-radius:8px;font-size:7px;font-weight:700;color:var(--ink);">2h</div>
+              <div style="padding:3px 6px;background:var(--card2);border-radius:8px;font-size:7px;">3h</div>
+              <div style="padding:3px 6px;background:var(--card2);border-radius:8px;font-size:7px;">4h</div>
+            </div>
+            <div class="ps-book-btn">Reserve Spot · ₹60 for 2h</div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-label">Spot Detail</div>
+    </div>
+
+    <!-- Payment -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen ps-payment">
+          <div style="font-size:11px;font-weight:700;margin-bottom:4px;">Confirm Booking</div>
+          <div class="ps-price-card">
+            <div style="font-weight:700;font-size:9px;margin-bottom:8px;">Indiranagar Multilevel</div>
+            <div class="ps-price-row"><span style="color:var(--muted);">Parking (₹30 × 2h)</span><span>₹60.00</span></div>
+            <div class="ps-price-row"><span style="color:var(--muted);">Convenience fee</span><span>₹5.00</span></div>
+            <div class="ps-price-row"><span style="color:var(--muted);">GST (18%)</span><span>₹11.70</span></div>
+            <div class="ps-price-row total"><span>Total</span><span style="color:var(--green);">₹76.70</span></div>
+          </div>
+          <div style="font-size:8px;font-weight:700;margin-bottom:4px;">Payment Method</div>
+          <div class="ps-pay-methods">
+            <div class="ps-pm active">💳 UPI</div>
+            <div class="ps-pm">🏦 Net Banking</div>
+            <div class="ps-pm">💵 Cash</div>
+          </div>
+          <div class="ps-btn" style="margin-top:auto;">Pay ₹76.70 & Confirm</div>
+        </div>
+      </div>
+      <div class="ph-label">Payment</div>
+    </div>
+
+    <!-- Confirmed -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen ps-confirm">
+          <div class="ps-check">✅</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.05em;color:var(--green);">Parking Reserved!</div>
+          <div class="ps-confirm-card">
+            <div class="ps-confirm-row"><span style="color:var(--muted);">Booking ID</span><span>#PK-20241205</span></div>
+            <div class="ps-confirm-row"><span style="color:var(--muted);">Location</span><span>Indiranagar</span></div>
+            <div class="ps-confirm-row"><span style="color:var(--muted);">Time</span><span>3:00 PM</span></div>
+            <div class="ps-confirm-row"><span style="color:var(--muted);">Spot</span><span>A - 14</span></div>
+            <div class="ps-confirm-row"><span style="color:var(--muted);">Paid</span><span style="color:var(--green);font-weight:700;">₹76.70</span></div>
+          </div>
+          <div style="width:70px;height:70px;background:var(--card2);border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;">
+            <div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div>
+            <div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div>
+            <div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div>
+            <div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div><div style="background:var(--ink);border-radius:2px;"></div><div style="background:var(--green);border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;width:100%;">
+            <div class="ps-btn" style="flex:1;height:24px;font-size:8px;">🗺 Navigate</div>
+            <div class="ps-btn" style="flex:1;height:24px;font-size:8px;background:var(--card2);color:#fff;">✓ Done</div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-label">Confirmed</div>
+    </div>
+
+    <!-- Rent Your Space -->
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen ps-rent">
+          <div style="height:36px;background:var(--purple);display:flex;align-items:center;padding:0 10px;flex-shrink:0;margin:-10px -10px 8px;font-size:10px;font-weight:700;">Rent Your Space</div>
+          <div class="ps-hero-card">
+            <div style="font-size:20px;margin-bottom:4px;">💰</div>
+            <div style="font-weight:700;font-size:9px;margin-bottom:2px;">Earn from Your Empty Space</div>
+            <div style="color:var(--muted);font-size:7px;">List & earn ₹2,000+ per month</div>
+          </div>
+          <div style="display:flex;gap:4px;margin-bottom:4px;">
+            <div style="flex:1;background:var(--card2);border-radius:8px;padding:6px;text-align:center;"><div style="color:var(--green);font-family:'Bebas Neue',sans-serif;font-size:16px;">1,200+</div><div style="font-size:6px;color:var(--muted);">Listings</div></div>
+            <div style="flex:1;background:var(--card2);border-radius:8px;padding:6px;text-align:center;"><div style="color:var(--green);font-family:'Bebas Neue',sans-serif;font-size:16px;">₹3,500</div><div style="font-size:6px;color:var(--muted);">Avg/month</div></div>
+            <div style="flex:1;background:var(--card2);border-radius:8px;padding:6px;text-align:center;"><div style="color:var(--green);font-family:'Bebas Neue',sans-serif;font-size:16px;">4.8★</div><div style="font-size:6px;color:var(--muted);">Host rating</div></div>
+          </div>
+          <div style="font-size:8px;font-weight:700;margin-bottom:4px;">Available Near You</div>
+          <div class="ps-listing"><div style="font-weight:700;margin-bottom:2px;">Koramangala Basement</div><div style="color:var(--muted);">Host: Rahul S. · ⭐ 4.9 · 3 spots</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹25/hr</div></div>
+          <div class="ps-listing"><div style="font-weight:700;margin-bottom:2px;">Indiranagar Driveway</div><div style="color:var(--muted);">Host: Priya M. · ⭐ 4.7 · 2 spots</div><div style="color:var(--green);font-weight:700;margin-top:2px;">₹35/hr</div></div>
+          <div class="ps-btn purple" style="margin-top:auto;">+ List Your Own Space</div>
+        </div>
+      </div>
+      <div class="ph-label">Rent Your Space</div>
+    </div>
+
+  </div><!-- /phone-row -->
+</section>
+
+<div class="divider"></div>
+
+<!-- DESIGN SYSTEM -->
+<section class="design-system reveal">
+  <p class="sec-label green">06 Design System</p>
+  <h2 class="sec-title">Colours &<br>Typography</h2>
+  <div class="palette">
+    <div class="chip"><div class="swatch" style="background:#0C0C11;"></div><div class="chip-name">Ink</div><div class="chip-hex">#0C0C11</div></div>
+    <div class="chip"><div class="swatch" style="background:#1A1A23;"></div><div class="chip-name">Card</div><div class="chip-hex">#1A1A23</div></div>
+    <div class="chip"><div class="swatch" style="background:#1F1F29;"></div><div class="chip-name">Card 2</div><div class="chip-hex">#1F1F29</div></div>
+    <div class="chip"><div class="swatch" style="background:#1FD890;border-color:transparent;"></div><div class="chip-name">Green</div><div class="chip-hex">#1FD890</div></div>
+    <div class="chip"><div class="swatch" style="background:#11A065;border-color:transparent;"></div><div class="chip-name">Green Dark</div><div class="chip-hex">#11A065</div></div>
+    <div class="chip"><div class="swatch" style="background:#8E5EF9;border-color:transparent;"></div><div class="chip-name">Purple</div><div class="chip-hex">#8E5EF9</div></div>
+    <div class="chip"><div class="swatch" style="background:#FFBA31;border-color:transparent;"></div><div class="chip-name">Amber</div><div class="chip-hex">#FFBA31</div></div>
+    <div class="chip"><div class="swatch" style="background:#FF6161;border-color:transparent;"></div><div class="chip-name">Red</div><div class="chip-hex">#FF6161</div></div>
+  </div>
+  <div class="type-rows">
+    <div class="type-row"><div class="type-meta">Display — Bebas Neue 400</div><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,88px);letter-spacing:0.02em;line-height:0.95;">PAR-KING</div></div>
+    <div class="type-row"><div class="type-meta">Heading — Manrope 800 / 24px</div><div style="font-size:24px;font-weight:800;">Find Parking Near You</div></div>
+    <div class="type-row"><div class="type-meta">Body — Manrope 300 / 16px</div><div style="font-size:16px;font-weight:300;color:var(--muted);line-height:1.8;max-width:600px;">Book a guaranteed parking spot in seconds, or list your empty driveway and start earning today — all on one smart app built for Bangalore.</div></div>
+    <div class="type-row" style="border:none;padding:0;"><div class="type-meta">Mono — JetBrains Mono / 11px</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:0.1em;">APP.PAR-KING.IN · v1.0 · BANGALORE</div></div>
+  </div>
+  <div style="margin-top:56px;">
+    <div style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;">Component Library</div>
+    <div class="comp-grid">
+      <div class="comp-card"><div class="comp-dot" style="background:var(--green);"></div><div class="comp-name">Map Markers</div><div class="comp-desc">Colour-coded pins: Green (Public), Purple (Private), Amber (Limited). Price shown on pin.</div></div>
+      <div class="comp-card"><div class="comp-dot" style="background:var(--purple);"></div><div class="comp-name">Bottom Sheet</div><div class="comp-desc">Draggable panel showing nearby spots, expandable to full-screen list view.</div></div>
+      <div class="comp-card"><div class="comp-dot" style="background:var(--amber);"></div><div class="comp-name">Spot Cards</div><div class="comp-desc">Compact list cards with accent strip, availability bar, distance and price display.</div></div>
+      <div class="comp-card"><div class="comp-dot" style="background:var(--red);"></div><div class="comp-name">Status Badges</div><div class="comp-desc">Available · Limited · Full · Closed — colour-coded across all views consistently.</div></div>
+      <div class="comp-card"><div class="comp-dot" style="background:var(--green);"></div><div class="comp-name">Payment Flow</div><div class="comp-desc">Duration selector, vehicle picker, price breakdown with GST, multi-method payment.</div></div>
+      <div class="comp-card"><div class="comp-dot" style="background:var(--purple);"></div><div class="comp-name">List Space Form</div><div class="comp-desc">3-step wizard with progress bar: Basic Info → Pricing → Features & Photos.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUTCOMES -->
+<section class="outcomes reveal">
+  <p class="sec-label green">07 Outcomes & Impact</p>
+  <h2 class="sec-title">Results &<br>Impact</h2>
+  <p class="sec-body">Prototype testing with 16 Bangalore participants — drivers and property owners — showed strong results across both user journeys, validating the core design decisions.</p>
+  <div class="outcome-grid">
+    <div class="outcome-card"><div class="outcome-num" style="color:var(--green);">92%</div><div class="outcome-lbl">task completion on first attempt for the Find Parking flow — up from 54% in round 1</div></div>
+    <div class="outcome-card"><div class="outcome-num">58 sec</div><div class="outcome-lbl">average time from app open to booking confirmed — under the 90-second target</div></div>
+    <div class="outcome-card"><div class="outcome-num">8.4/10</div><div class="outcome-lbl">average satisfaction score across both use cases in usability testing</div></div>
+    <div class="outcome-card"><div class="outcome-num" style="color:var(--green);">87%</div><div class="outcome-lbl">of host participants said they would list their space within 24 hours of app launch</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REFLECTION -->
+<section class="reflection reveal">
+  <div>
+    <p class="sec-label amber">08 Reflection</p>
+    <h2 class="sec-title">What I<br>Learned</h2>
+    <p class="sec-body">Par-King taught me that the hardest design challenge isn't building a feature — it's making two very different users trust the same product. The driver and the host have opposite incentives. The design had to serve both without making either feel like a second-class citizen.</p>
+    <br>
+    <p class="sec-body">The map-first approach was validated early in testing. Users immediately understood the colour system (green = available, purple = private, amber = limited) without reading any instructions — a sign the visual language was working.</p>
+  </div>
+  <div>
+    <div class="refl-quote">"Great parking UX isn't about finding a spot — it's about eliminating the anxiety of not knowing if one exists."</div>
+    <br><br>
+    <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;">Next Steps</div>
+    <div class="next-card">
+      <div class="next-item"><div class="next-dot" style="background:var(--green);"></div><div class="next-txt">Live Google Maps integration with real-time availability API</div></div>
+      <div class="next-item"><div class="next-dot" style="background:var(--purple);"></div><div class="next-txt">Host dashboard with earnings analytics and booking calendar</div></div>
+      <div class="next-item"><div class="next-dot" style="background:var(--amber);"></div><div class="next-txt">CCTV integration and digital entry gate compatibility</div></div>
+      <div class="next-item"><div class="next-dot" style="background:var(--red);"></div><div class="next-txt">Monthly subscription plan for frequent parkers (Par-King Pro)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer reveal">
+  <div class="footer-name">PAR-<br>KING</div>
+  <div class="footer-right">
+    <div class="footer-creds">UI/UX Case Study · Figma · 2025<br>Mobile App · Bangalore, India<br><span style="color:rgba(255,255,255,0.15);">Find Parking · Rent Your Space</span></div>
+    <div class="footer-cta">View on Behance →</div>
+  </div>
+</footer>
+
+<script>
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
